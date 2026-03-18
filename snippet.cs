@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using System.Security.Claims;
 
-namespace Innovastra.SIGMA.IdentityServer.Services
+namespace Logitech.SIGMA.IdentityServer.Services
 {
     public class CustomTokenService : DefaultTokenService
     {
@@ -78,16 +78,17 @@ namespace Innovastra.SIGMA.IdentityServer.Services
         private string GetTenantAudience(string clientId, string tenantId, string? tenantName)
         {
             // Map client-tenant combinations to appropriate API audiences
-            return clientId.ToLower() switch
+            // This comes from a config cache in production
+            return clientId.ToLower() switc
             {
-                "onecare.web" or "onecare.spa" or "onecare.mobile" => "api.onecare.innovastra.com",
-                "tamiin.web" or "tamiin.spa" or "tamiin.mobile" => "api.tamiin.innovastra.com",
-                "sigma.web" or "sigma.admin" => "api.sigma.innovastra.com",
+                "fintech.web" or "fintech.spa" or "fintech.mobile" => "api.fintech.logitech.com",
+                "lms.web" or "lms.spa" or "lms.mobile" => "api.lms.logitech.com",
+                "sigma.web" or "sigma.admin" => "api.sigma.logitech.com",
                 _ => tenantName?.ToLower() switch
                 {
-                    "onecare" => "api.onecare.innovastra.com",
-                    "tamiin" => "api.tamiin.innovastra.com",
-                    _ => "api.sigma.innovastra.com" // Default fallback
+                    "fintech" => "api.fintech.logitech.com",
+                    "lms" => "api.lms.logitech.com",
+                    _ => "api.sigma.logitech.com" // Default fallback
                 }
             };
         }
